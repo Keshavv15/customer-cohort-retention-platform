@@ -1,0 +1,11 @@
+# Large raw data files
+Data/raw/*.csv
+*.zip
+*.tar.gz
+
+# Python
+__pycache__/
+*.pyc
+
+# Power BI temp files
+*.tmp
