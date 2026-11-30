@@ -27,14 +27,14 @@ This project engineers a complete data analytics pipeline analyzing **100,757 tr
 ### 1. Executive Single-Page Power BI Command Center
 *Full-screen operational view combining Executive KPIs, Delivery SLA Donut Chart, Revenue by Payment Method, 12-Month Triangular Cohort Heatmap, and RFM Customer Treemap.*
 
-![Executive RFM Dashboard](images/executive_rfm_dashboard.jpg)
+![Executive RFM Dashboard](images/executive_rfm_dashboard.png)
 
 ---
 
 ### 2. Triangular Cohort Retention Heatmap (12-Month Horizon)
 *Tracks monthly customer cohorts from Month 0 (Acquisition Baseline) through Month 12 to identify retention decay and repeat purchase drop-offs.*
 
-![Cohort Retention Heatmap](images/cohort_retention_matrix.jpg)
+![Cohort Retention Heatmap](images/cohort_retention_matrix.png)
 
 ---
 
