@@ -1,0 +1,1250 @@
+{
+  "max_offset": 12,
+  "weighted_m1_retention_pct": 0.48,
+  "weighted_m1_dropoff_pct": 99.52,
+  "rows": [
+    {
+      "cohort": "2016-09",
+      "size": 1,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 1,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 2,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 3,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 4,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 5,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 6,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 7,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 8,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 9,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 10,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 11,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 12,
+          "customers": 0,
+          "pct": 0.0
+        }
+      ]
+    },
+    {
+      "cohort": "2016-10",
+      "size": 262,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 262,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 2,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 3,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 4,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 5,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 6,
+          "customers": 1,
+          "pct": 0.38
+        },
+        {
+          "offset": 7,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 8,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 9,
+          "customers": 1,
+          "pct": 0.38
+        },
+        {
+          "offset": 10,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 11,
+          "customers": 1,
+          "pct": 0.38
+        },
+        {
+          "offset": 12,
+          "customers": 0,
+          "pct": 0.0
+        }
+      ]
+    },
+    {
+      "cohort": "2016-12",
+      "size": 1,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 1,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 1,
+          "pct": 100.0
+        },
+        {
+          "offset": 2,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 3,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 4,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 5,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 6,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 7,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 8,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 9,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 10,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 11,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 12,
+          "customers": 0,
+          "pct": 0.0
+        }
+      ]
+    },
+    {
+      "cohort": "2017-01",
+      "size": 717,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 717,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 2,
+          "pct": 0.28
+        },
+        {
+          "offset": 2,
+          "customers": 2,
+          "pct": 0.28
+        },
+        {
+          "offset": 3,
+          "customers": 1,
+          "pct": 0.14
+        },
+        {
+          "offset": 4,
+          "customers": 3,
+          "pct": 0.42
+        },
+        {
+          "offset": 5,
+          "customers": 1,
+          "pct": 0.14
+        },
+        {
+          "offset": 6,
+          "customers": 3,
+          "pct": 0.42
+        },
+        {
+          "offset": 7,
+          "customers": 1,
+          "pct": 0.14
+        },
+        {
+          "offset": 8,
+          "customers": 1,
+          "pct": 0.14
+        },
+        {
+          "offset": 9,
+          "customers": 0,
+          "pct": 0.0
+        },
+        {
+          "offset": 10,
+          "customers": 3,
+          "pct": 0.42
+        },
+        {
+          "offset": 11,
+          "customers": 1,
+          "pct": 0.14
+        },
+        {
+          "offset": 12,
+          "customers": 5,
+          "pct": 0.7
+        }
+      ]
+    },
+    {
+      "cohort": "2017-02",
+      "size": 1628,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 1628,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 3,
+          "pct": 0.18
+        },
+        {
+          "offset": 2,
+          "customers": 5,
+          "pct": 0.31
+        },
+        {
+          "offset": 3,
+          "customers": 2,
+          "pct": 0.12
+        },
+        {
+          "offset": 4,
+          "customers": 7,
+          "pct": 0.43
+        },
+        {
+          "offset": 5,
+          "customers": 2,
+          "pct": 0.12
+        },
+        {
+          "offset": 6,
+          "customers": 4,
+          "pct": 0.25
+        },
+        {
+          "offset": 7,
+          "customers": 3,
+          "pct": 0.18
+        },
+        {
+          "offset": 8,
+          "customers": 2,
+          "pct": 0.12
+        },
+        {
+          "offset": 9,
+          "customers": 3,
+          "pct": 0.18
+        },
+        {
+          "offset": 10,
+          "customers": 2,
+          "pct": 0.12
+        },
+        {
+          "offset": 11,
+          "customers": 5,
+          "pct": 0.31
+        },
+        {
+          "offset": 12,
+          "customers": 2,
+          "pct": 0.12
+        }
+      ]
+    },
+    {
+      "cohort": "2017-03",
+      "size": 2503,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 2503,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 11,
+          "pct": 0.44
+        },
+        {
+          "offset": 2,
+          "customers": 9,
+          "pct": 0.36
+        },
+        {
+          "offset": 3,
+          "customers": 10,
+          "pct": 0.4
+        },
+        {
+          "offset": 4,
+          "customers": 9,
+          "pct": 0.36
+        },
+        {
+          "offset": 5,
+          "customers": 4,
+          "pct": 0.16
+        },
+        {
+          "offset": 6,
+          "customers": 4,
+          "pct": 0.16
+        },
+        {
+          "offset": 7,
+          "customers": 8,
+          "pct": 0.32
+        },
+        {
+          "offset": 8,
+          "customers": 8,
+          "pct": 0.32
+        },
+        {
+          "offset": 9,
+          "customers": 2,
+          "pct": 0.08
+        },
+        {
+          "offset": 10,
+          "customers": 9,
+          "pct": 0.36
+        },
+        {
+          "offset": 11,
+          "customers": 3,
+          "pct": 0.12
+        },
+        {
+          "offset": 12,
+          "customers": 5,
+          "pct": 0.2
+        }
+      ]
+    },
+    {
+      "cohort": "2017-04",
+      "size": 2256,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 2256,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 14,
+          "pct": 0.62
+        },
+        {
+          "offset": 2,
+          "customers": 5,
+          "pct": 0.22
+        },
+        {
+          "offset": 3,
+          "customers": 4,
+          "pct": 0.18
+        },
+        {
+          "offset": 4,
+          "customers": 6,
+          "pct": 0.27
+        },
+        {
+          "offset": 5,
+          "customers": 6,
+          "pct": 0.27
+        },
+        {
+          "offset": 6,
+          "customers": 8,
+          "pct": 0.35
+        },
+        {
+          "offset": 7,
+          "customers": 7,
+          "pct": 0.31
+        },
+        {
+          "offset": 8,
+          "customers": 7,
+          "pct": 0.31
+        },
+        {
+          "offset": 9,
+          "customers": 4,
+          "pct": 0.18
+        },
+        {
+          "offset": 10,
+          "customers": 6,
+          "pct": 0.27
+        },
+        {
+          "offset": 11,
+          "customers": 2,
+          "pct": 0.09
+        },
+        {
+          "offset": 12,
+          "customers": 1,
+          "pct": 0.04
+        }
+      ]
+    },
+    {
+      "cohort": "2017-05",
+      "size": 3451,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 3451,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 16,
+          "pct": 0.46
+        },
+        {
+          "offset": 2,
+          "customers": 16,
+          "pct": 0.46
+        },
+        {
+          "offset": 3,
+          "customers": 10,
+          "pct": 0.29
+        },
+        {
+          "offset": 4,
+          "customers": 10,
+          "pct": 0.29
+        },
+        {
+          "offset": 5,
+          "customers": 11,
+          "pct": 0.32
+        },
+        {
+          "offset": 6,
+          "customers": 14,
+          "pct": 0.41
+        },
+        {
+          "offset": 7,
+          "customers": 5,
+          "pct": 0.14
+        },
+        {
+          "offset": 8,
+          "customers": 9,
+          "pct": 0.26
+        },
+        {
+          "offset": 9,
+          "customers": 9,
+          "pct": 0.26
+        },
+        {
+          "offset": 10,
+          "customers": 9,
+          "pct": 0.26
+        },
+        {
+          "offset": 11,
+          "customers": 12,
+          "pct": 0.35
+        },
+        {
+          "offset": 12,
+          "customers": 8,
+          "pct": 0.23
+        }
+      ]
+    },
+    {
+      "cohort": "2017-06",
+      "size": 3037,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 3037,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 15,
+          "pct": 0.49
+        },
+        {
+          "offset": 2,
+          "customers": 12,
+          "pct": 0.4
+        },
+        {
+          "offset": 3,
+          "customers": 13,
+          "pct": 0.43
+        },
+        {
+          "offset": 4,
+          "customers": 9,
+          "pct": 0.3
+        },
+        {
+          "offset": 5,
+          "customers": 12,
+          "pct": 0.4
+        },
+        {
+          "offset": 6,
+          "customers": 11,
+          "pct": 0.36
+        },
+        {
+          "offset": 7,
+          "customers": 7,
+          "pct": 0.23
+        },
+        {
+          "offset": 8,
+          "customers": 4,
+          "pct": 0.13
+        },
+        {
+          "offset": 9,
+          "customers": 6,
+          "pct": 0.2
+        },
+        {
+          "offset": 10,
+          "customers": 9,
+          "pct": 0.3
+        },
+        {
+          "offset": 11,
+          "customers": 11,
+          "pct": 0.36
+        },
+        {
+          "offset": 12,
+          "customers": 5,
+          "pct": 0.16
+        }
+      ]
+    },
+    {
+      "cohort": "2017-07",
+      "size": 3752,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 3752,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 20,
+          "pct": 0.53
+        },
+        {
+          "offset": 2,
+          "customers": 13,
+          "pct": 0.35
+        },
+        {
+          "offset": 3,
+          "customers": 9,
+          "pct": 0.24
+        },
+        {
+          "offset": 4,
+          "customers": 11,
+          "pct": 0.29
+        },
+        {
+          "offset": 5,
+          "customers": 8,
+          "pct": 0.21
+        },
+        {
+          "offset": 6,
+          "customers": 12,
+          "pct": 0.32
+        },
+        {
+          "offset": 7,
+          "customers": 4,
+          "pct": 0.11
+        },
+        {
+          "offset": 8,
+          "customers": 7,
+          "pct": 0.19
+        },
+        {
+          "offset": 9,
+          "customers": 10,
+          "pct": 0.27
+        },
+        {
+          "offset": 10,
+          "customers": 8,
+          "pct": 0.21
+        },
+        {
+          "offset": 11,
+          "customers": 11,
+          "pct": 0.29
+        },
+        {
+          "offset": 12,
+          "customers": 5,
+          "pct": 0.13
+        }
+      ]
+    },
+    {
+      "cohort": "2017-08",
+      "size": 4057,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 4057,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 28,
+          "pct": 0.69
+        },
+        {
+          "offset": 2,
+          "customers": 14,
+          "pct": 0.35
+        },
+        {
+          "offset": 3,
+          "customers": 11,
+          "pct": 0.27
+        },
+        {
+          "offset": 4,
+          "customers": 14,
+          "pct": 0.35
+        },
+        {
+          "offset": 5,
+          "customers": 21,
+          "pct": 0.52
+        },
+        {
+          "offset": 6,
+          "customers": 12,
+          "pct": 0.3
+        },
+        {
+          "offset": 7,
+          "customers": 11,
+          "pct": 0.27
+        },
+        {
+          "offset": 8,
+          "customers": 6,
+          "pct": 0.15
+        },
+        {
+          "offset": 9,
+          "customers": 6,
+          "pct": 0.15
+        },
+        {
+          "offset": 10,
+          "customers": 10,
+          "pct": 0.25
+        },
+        {
+          "offset": 11,
+          "customers": 8,
+          "pct": 0.2
+        },
+        {
+          "offset": 12,
+          "customers": 5,
+          "pct": 0.12
+        }
+      ]
+    },
+    {
+      "cohort": "2017-09",
+      "size": 4004,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 4004,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 28,
+          "pct": 0.7
+        },
+        {
+          "offset": 2,
+          "customers": 22,
+          "pct": 0.55
+        },
+        {
+          "offset": 3,
+          "customers": 11,
+          "pct": 0.27
+        },
+        {
+          "offset": 4,
+          "customers": 18,
+          "pct": 0.45
+        },
+        {
+          "offset": 5,
+          "customers": 9,
+          "pct": 0.22
+        },
+        {
+          "offset": 6,
+          "customers": 9,
+          "pct": 0.22
+        },
+        {
+          "offset": 7,
+          "customers": 10,
+          "pct": 0.25
+        },
+        {
+          "offset": 8,
+          "customers": 11,
+          "pct": 0.27
+        },
+        {
+          "offset": 9,
+          "customers": 7,
+          "pct": 0.17
+        },
+        {
+          "offset": 10,
+          "customers": 10,
+          "pct": 0.25
+        },
+        {
+          "offset": 11,
+          "customers": 3,
+          "pct": 0.07
+        }
+      ]
+    },
+    {
+      "cohort": "2017-10",
+      "size": 4328,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 4328,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 31,
+          "pct": 0.72
+        },
+        {
+          "offset": 2,
+          "customers": 11,
+          "pct": 0.25
+        },
+        {
+          "offset": 3,
+          "customers": 4,
+          "pct": 0.09
+        },
+        {
+          "offset": 4,
+          "customers": 10,
+          "pct": 0.23
+        },
+        {
+          "offset": 5,
+          "customers": 9,
+          "pct": 0.21
+        },
+        {
+          "offset": 6,
+          "customers": 9,
+          "pct": 0.21
+        },
+        {
+          "offset": 7,
+          "customers": 16,
+          "pct": 0.37
+        },
+        {
+          "offset": 8,
+          "customers": 12,
+          "pct": 0.28
+        },
+        {
+          "offset": 9,
+          "customers": 8,
+          "pct": 0.18
+        },
+        {
+          "offset": 10,
+          "customers": 9,
+          "pct": 0.21
+        }
+      ]
+    },
+    {
+      "cohort": "2017-11",
+      "size": 7060,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 7060,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 40,
+          "pct": 0.57
+        },
+        {
+          "offset": 2,
+          "customers": 26,
+          "pct": 0.37
+        },
+        {
+          "offset": 3,
+          "customers": 12,
+          "pct": 0.17
+        },
+        {
+          "offset": 4,
+          "customers": 12,
+          "pct": 0.17
+        },
+        {
+          "offset": 5,
+          "customers": 13,
+          "pct": 0.18
+        },
+        {
+          "offset": 6,
+          "customers": 8,
+          "pct": 0.11
+        },
+        {
+          "offset": 7,
+          "customers": 13,
+          "pct": 0.18
+        },
+        {
+          "offset": 8,
+          "customers": 9,
+          "pct": 0.13
+        },
+        {
+          "offset": 9,
+          "customers": 4,
+          "pct": 0.06
+        }
+      ]
+    },
+    {
+      "cohort": "2017-12",
+      "size": 5338,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 5338,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 11,
+          "pct": 0.21
+        },
+        {
+          "offset": 2,
+          "customers": 15,
+          "pct": 0.28
+        },
+        {
+          "offset": 3,
+          "customers": 18,
+          "pct": 0.34
+        },
+        {
+          "offset": 4,
+          "customers": 14,
+          "pct": 0.26
+        },
+        {
+          "offset": 5,
+          "customers": 11,
+          "pct": 0.21
+        },
+        {
+          "offset": 6,
+          "customers": 9,
+          "pct": 0.17
+        },
+        {
+          "offset": 7,
+          "customers": 1,
+          "pct": 0.02
+        },
+        {
+          "offset": 8,
+          "customers": 10,
+          "pct": 0.19
+        }
+      ]
+    },
+    {
+      "cohort": "2018-01",
+      "size": 6842,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 6842,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 23,
+          "pct": 0.34
+        },
+        {
+          "offset": 2,
+          "customers": 25,
+          "pct": 0.37
+        },
+        {
+          "offset": 3,
+          "customers": 20,
+          "pct": 0.29
+        },
+        {
+          "offset": 4,
+          "customers": 20,
+          "pct": 0.29
+        },
+        {
+          "offset": 5,
+          "customers": 11,
+          "pct": 0.16
+        },
+        {
+          "offset": 6,
+          "customers": 12,
+          "pct": 0.18
+        },
+        {
+          "offset": 7,
+          "customers": 16,
+          "pct": 0.23
+        }
+      ]
+    },
+    {
+      "cohort": "2018-02",
+      "size": 6288,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 6288,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 22,
+          "pct": 0.35
+        },
+        {
+          "offset": 2,
+          "customers": 25,
+          "pct": 0.4
+        },
+        {
+          "offset": 3,
+          "customers": 19,
+          "pct": 0.3
+        },
+        {
+          "offset": 4,
+          "customers": 16,
+          "pct": 0.25
+        },
+        {
+          "offset": 5,
+          "customers": 14,
+          "pct": 0.22
+        },
+        {
+          "offset": 6,
+          "customers": 13,
+          "pct": 0.21
+        }
+      ]
+    },
+    {
+      "cohort": "2018-03",
+      "size": 6774,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 6774,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 27,
+          "pct": 0.4
+        },
+        {
+          "offset": 2,
+          "customers": 20,
+          "pct": 0.3
+        },
+        {
+          "offset": 3,
+          "customers": 20,
+          "pct": 0.3
+        },
+        {
+          "offset": 4,
+          "customers": 8,
+          "pct": 0.12
+        },
+        {
+          "offset": 5,
+          "customers": 8,
+          "pct": 0.12
+        }
+      ]
+    },
+    {
+      "cohort": "2018-04",
+      "size": 6582,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 6582,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 39,
+          "pct": 0.59
+        },
+        {
+          "offset": 2,
+          "customers": 20,
+          "pct": 0.3
+        },
+        {
+          "offset": 3,
+          "customers": 16,
+          "pct": 0.24
+        },
+        {
+          "offset": 4,
+          "customers": 9,
+          "pct": 0.14
+        }
+      ]
+    },
+    {
+      "cohort": "2018-05",
+      "size": 6506,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 6506,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 34,
+          "pct": 0.52
+        },
+        {
+          "offset": 2,
+          "customers": 17,
+          "pct": 0.26
+        },
+        {
+          "offset": 3,
+          "customers": 12,
+          "pct": 0.18
+        }
+      ]
+    },
+    {
+      "cohort": "2018-06",
+      "size": 5878,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 5878,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 25,
+          "pct": 0.43
+        },
+        {
+          "offset": 2,
+          "customers": 16,
+          "pct": 0.27
+        }
+      ]
+    },
+    {
+      "cohort": "2018-07",
+      "size": 5949,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 5949,
+          "pct": 100.0
+        },
+        {
+          "offset": 1,
+          "customers": 31,
+          "pct": 0.52
+        }
+      ]
+    },
+    {
+      "cohort": "2018-08",
+      "size": 6144,
+      "cells": [
+        {
+          "offset": 0,
+          "customers": 6144,
+          "pct": 100.0
+        }
+      ]
+    }
+  ]
+}

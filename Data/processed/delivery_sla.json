@@ -1,0 +1,148 @@
+{
+  "on_time_vs_delayed": {
+    "on_time": {
+      "customers": 85745,
+      "repeat_customers": 2609,
+      "retention_rate_pct": 3.043,
+      "avg_review": 4.29,
+      "total_spend": 14068396.63
+    },
+    "delayed": {
+      "customers": 7605,
+      "repeat_customers": 192,
+      "retention_rate_pct": 2.525,
+      "avg_review": 2.56,
+      "total_spend": 1352686.22
+    }
+  },
+  "relative_retention_drop_pct": 17.02,
+  "buckets": [
+    {
+      "bucket": "Early / On-Time",
+      "customers": 85745,
+      "share_pct": 91.85,
+      "repeat_customers": 2609,
+      "retention_rate_pct": 3.043,
+      "avg_review": 4.29,
+      "total_spend": 14068396.63
+    },
+    {
+      "bucket": "1-3 Days Late",
+      "customers": 2580,
+      "share_pct": 2.76,
+      "repeat_customers": 61,
+      "retention_rate_pct": 2.364,
+      "avg_review": 3.77,
+      "total_spend": 417412.78
+    },
+    {
+      "bucket": "4-7 Days Late",
+      "customers": 1771,
+      "share_pct": 1.9,
+      "repeat_customers": 43,
+      "retention_rate_pct": 2.428,
+      "avg_review": 2.3,
+      "total_spend": 326609.32
+    },
+    {
+      "bucket": "8-14 Days Late",
+      "customers": 1738,
+      "share_pct": 1.86,
+      "repeat_customers": 46,
+      "retention_rate_pct": 2.647,
+      "avg_review": 1.75,
+      "total_spend": 320124.34
+    },
+    {
+      "bucket": "15+ Days Late",
+      "customers": 1516,
+      "share_pct": 1.62,
+      "repeat_customers": 42,
+      "retention_rate_pct": 2.77,
+      "avg_review": 1.7,
+      "total_spend": 288539.78
+    }
+  ],
+  "top_states": [
+    {
+      "state": "SP",
+      "customers": 39138,
+      "delay_rate_pct": 5.93,
+      "retention_rate_pct": 3.11,
+      "revenue": 5769415.38,
+      "avg_review": 4.24
+    },
+    {
+      "state": "RJ",
+      "customers": 11913,
+      "delay_rate_pct": 13.47,
+      "retention_rate_pct": 3.27,
+      "revenue": 2055408.28,
+      "avg_review": 3.96
+    },
+    {
+      "state": "MG",
+      "customers": 10998,
+      "delay_rate_pct": 5.64,
+      "retention_rate_pct": 2.95,
+      "revenue": 1819516.8,
+      "avg_review": 4.19
+    },
+    {
+      "state": "RS",
+      "customers": 5166,
+      "delay_rate_pct": 7.24,
+      "retention_rate_pct": 3.06,
+      "revenue": 861629.88,
+      "avg_review": 4.18
+    },
+    {
+      "state": "PR",
+      "customers": 4768,
+      "delay_rate_pct": 5.01,
+      "retention_rate_pct": 2.96,
+      "revenue": 782302.52,
+      "avg_review": 4.24
+    },
+    {
+      "state": "SC",
+      "customers": 3444,
+      "delay_rate_pct": 9.81,
+      "retention_rate_pct": 2.67,
+      "revenue": 594392.77,
+      "avg_review": 4.13
+    },
+    {
+      "state": "BA",
+      "customers": 3158,
+      "delay_rate_pct": 14.06,
+      "retention_rate_pct": 2.85,
+      "revenue": 591580.2,
+      "avg_review": 3.93
+    },
+    {
+      "state": "DF",
+      "customers": 2018,
+      "delay_rate_pct": 6.79,
+      "retention_rate_pct": 2.97,
+      "revenue": 346246.47,
+      "avg_review": 4.14
+    },
+    {
+      "state": "ES",
+      "customers": 1927,
+      "delay_rate_pct": 12.3,
+      "retention_rate_pct": 2.91,
+      "revenue": 317549.4,
+      "avg_review": 4.07
+    },
+    {
+      "state": "GO",
+      "customers": 1894,
+      "delay_rate_pct": 8.29,
+      "retention_rate_pct": 3.12,
+      "revenue": 334739.02,
+      "avg_review": 4.1
+    }
+  ]
+}

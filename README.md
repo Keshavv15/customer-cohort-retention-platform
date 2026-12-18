@@ -24,17 +24,33 @@ This project engineers a complete data analytics pipeline analyzing **100,757 tr
 
 ## 📸 Dashboard & Visualizations
 
-### 1. Executive Single-Page Power BI Command Center
-*Full-screen operational view combining Executive KPIs, Delivery SLA Donut Chart, Revenue by Payment Method, 12-Month Triangular Cohort Heatmap, and RFM Customer Treemap.*
+### 1. Executive Interactive Web Dashboard (`dashboard/index.html`)
+*Zero-server single-page executive view combining KPIs, 12-month triangular Cohort Retention Heatmap (M1–M12 scale toggle), RFM Customer Segment Treemap (Revenue vs. Customers), and dynamic State/Category filtering across 96,478 delivered orders (93,358 unique customers).*
 
 ![Executive RFM Dashboard](images/executive_rfm_dashboard.png)
 
 ---
 
 ### 2. Triangular Cohort Retention Heatmap (12-Month Horizon)
-*Tracks monthly customer cohorts from Month 0 (Acquisition Baseline) through Month 12 to identify retention decay and repeat purchase drop-offs.*
+*Tracks monthly customer cohorts from Month 1 through Month 12 (with optional M0 baseline toggle) to isolate post-purchase retention decay across cohorts.*
 
 ![Cohort Retention Heatmap](images/cohort_retention_matrix.png)
+
+---
+
+### 3. Delivery SLA Impact & Monthly Delay Trends
+*Measures first-order delivery timeliness against repeat purchase rate (3.04% on-time vs. 2.52% delayed, a 17.0% relative drop on delivered orders) and CSAT review scores (4.29 vs. 2.56).*
+
+![Delivery SLA & Monthly Trends](images/delivery_sla_trends.png)
+
+---
+
+### 4. Dynamic Executive Insights & Methodology
+*Automatically summarizes key retention bottlenecks, lifecycle win-back priorities, and methodological defenses for each filtered slice.*
+
+![Executive Insights & Methodology](images/executive_insights.png)
+
+> **Run locally:** Open [`dashboard/index.html`](dashboard/index.html) directly in any browser, or regenerate it from the Olist CSVs via `python python/build_analytics.py`.
 
 ---
 
@@ -126,7 +142,11 @@ ecommerce-project/
 │   ├── 02_cohort_retention_analysis.sql # 12-Month triangular cohort matrix (CTEs)
 │   ├── 03_rfm_customer_segmentation.sql # RFM segmentation with statistical defense
 │   └── 04_revenue_leakage_and_churn.sql # Delivery delays, SLA exposure & churn test
+├── dashboard/
+│   └── index.html            # Standalone interactive ECharts executive dashboard
 ├── python/
+│   ├── build_analytics.py    # Cohort, RFM & SLA aggregator + HTML dashboard builder
+│   ├── dashboard_template.html # Executive dashboard UI template
 │   ├── load_to_mysql.py      # Automated database ingestion script
 │   └── export_for_powerbi.py # Clean dataset exporter for Power BI
 ├── power_bi/

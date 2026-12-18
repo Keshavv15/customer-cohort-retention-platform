@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Cohort Retention &amp; Churn Analytics</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1a2436;
+      --border: #263248;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --good: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    select, button, input, textarea {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+    button {
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    button.primary:hover { filter: brightness(1.08); }
+    .banner-warn {
+      display: none;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .kpi-value.bad { color: var(--bad); }
+    .kpi-value.good { color: var(--good); }
+    .kpi-value.warn { color: var(--warn); }
+    .kpi-value.accent { color: var(--accent); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .grid-2-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 1080px) {
+      .grid-2, .grid-2-equal { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .panel-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .panel-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+    .pill-group {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+    }
+    .pill.active {
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+    }
+    .chart {
+      width: 100%;
+      height: 390px;
+    }
+    .chart.tall { height: 430px; }
+    .chart.short { height: 320px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:hover td { background: rgba(56, 189, 248, 0.05); }
+
+    /* Executive Insights & Methodology */
+    .insight-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.87rem;
+      color: #cbd5e1;
+    }
+    .insight-list li strong { color: var(--text); }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .tag.bad { background: rgba(248, 113, 113, 0.16); color: #fca5a5; }
+    .tag.warn { background: rgba(251, 191, 36, 0.16); color: #fde68a; }
+    .tag.good { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
+    .tag.info { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+    .method-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .method-item strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 3px;
+      font-size: 0.83rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="cdn-warning" class="banner-warn">
+      Chart library (ECharts CDN) could not load — check internet access. KPI cards, tables, and executive insights still work with local data.
+    </div>
+
+    <header>
+      <div class="title-group">
+        <h1>Customer Cohort Retention &amp; Churn Analytics</h1>
+        <p class="subtitle" id="meta-subtitle">Loading dataset metadata...</p>
+      </div>
+      <div class="controls">
+        <label for="slice-select" style="font-size:0.82rem;color:var(--muted);">Slice:</label>
+        <select id="slice-select"></select>
+        <button id="reset-slice-btn" type="button">Reset</button>
+        <button id="copy-summary-btn" type="button" title="Copy grounded summary JSON for AI or stakeholder notes">Copy AI Summary</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">12-Month Triangular Cohort Retention Matrix</h2>
+            <p class="panel-desc" id="cohort-desc">Percentage of cohort returning in months M1–M12 after first delivered order</p>
+          </div>
+          <div class="pill-group">
+            <button class="pill active" id="mode-m1" type="button">M1–M12 Scale</button>
+            <button class="pill" id="mode-m0" type="button">Include M0 (100%)</button>
+          </div>
+        </div>
+        <div id="cohort-chart" class="chart tall"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">RFM Customer Segment Treemap</h2>
+            <p class="panel-desc">Segmented by Recency quintile and repeat order Frequency</p>
+          </div>
+          <div class="pill-group">
+            <button class="pill active" id="rfm-rev" type="button">Revenue</button>
+            <button class="pill" id="rfm-cust" type="button">Customers</button>
+          </div>
+        </div>
+        <div id="rfm-chart" class="chart tall"></div>
+      </div>
+    </section>
+
+    <section class="grid-2-equal">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Delivery SLA Impact on Retention &amp; Reviews</h2>
+            <p class="panel-desc">First-order delivery timeliness vs. repeat purchase rate &amp; average review score</p>
+          </div>
+        </div>
+        <div id="sla-chart" class="chart short"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Monthly Orders &amp; Delivery Delay Rate</h2>
+            <p class="panel-desc">Delivered order volume alongside % of orders missing estimated delivery date</p>
+          </div>
+        </div>
+        <div id="trend-chart" class="chart short"></div>
+      </div>
+    </section>
+
+    <section class="grid-2-equal">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">RFM Segment Breakdown</h2>
+            <p class="panel-desc">Customer share, revenue contribution, and average order metrics</p>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table id="rfm-table"></table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Top 10 States — SLA Delay &amp; Retention</h2>
+            <p class="panel-desc">Regional logistics friction vs. customer repeat rate (on overall dataset)</p>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table id="state-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2-equal" id="insights-section">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Executive Insights &amp; Recommendations</h2>
+            <p class="panel-desc" id="insights-subtitle">Dynamic findings computed for the active slice</p>
+          </div>
+        </div>
+        <ul class="insight-list" id="insights-list"></ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Data Model &amp; Metric Methodology</h2>
+            <p class="panel-desc">How Olist raw orders are deduplicated, scored, and attributed</p>
+          </div>
+        </div>
+        <div class="method-grid">
+          <div class="method-item">
+            <strong>Customer Identity &amp; Cohort Grain</strong>
+            Orders are deduplicated to <code>customer_unique_id</code> (filtering to <code>delivered</code> status). Cohort month is the customer's first delivered purchase month; offsets measure calendar months M+0 through M+12.
+          </div>
+          <div class="method-item">
+            <strong>Delivery SLA Attribution</strong>
+            First-order SLA compares <code>order_delivered_customer_date</code> against <code>order_estimated_delivery_date</code> to measure how initial fulfillment delays impact repeat purchase rate and CSAT review scores.
+          </div>
+          <div class="method-item">
+            <strong>RFM Segmentation (Low-Repeat E-Commerce)</strong>
+            Recency and Monetary are scored in quintiles (1–5) while Frequency segments single-order buyers (<code>F=1</code>) separately from repeat buyers (<code>F=2</code>, <code>F≥3</code>) to avoid collapsing quintile ties.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script id="dashboard-data" type="application/json">__DASHBOARD_PAYLOAD__</script>
+  <script>
+    const PAYLOAD = JSON.parse(document.getElementById("dashboard-data").textContent);
+    const hasECharts = typeof window.echarts !== "undefined";
+    if (!hasECharts) {
+      document.getElementById("cdn-warning").style.display = "block";
+    }
+
+    let currentSliceKey = "ALL";
+    let cohortIncludeM0 = false;
+    let rfmMetric = "revenue";
+
+    const charts = {};
+    if (hasECharts) {
+      charts.cohort = echarts.init(document.getElementById("cohort-chart"));
+      charts.rfm = echarts.init(document.getElementById("rfm-chart"));
+      charts.sla = echarts.init(document.getElementById("sla-chart"));
+      charts.trend = echarts.init(document.getElementById("trend-chart"));
+      window.addEventListener("resize", () => Object.values(charts).forEach((c) => c.resize()));
+    }
+
+    const fmtInt = (n) => Number(n || 0).toLocaleString("en-US");
+    const fmtBRL = (n) => {
+      const val = Number(n || 0);
+      if (val >= 1e6) return `R$ ${(val / 1e6).toFixed(2)}M`;
+      if (val >= 1e3) return `R$ ${(val / 1e3).toFixed(1)}K`;
+      return `R$ ${val.toFixed(0)}`;
+    };
+
+    function populateSliceDropdown() {
+      const sel = document.getElementById("slice-select");
+      sel.innerHTML = "";
+      const allOpt = document.createElement("option");
+      allOpt.value = "ALL";
+      allOpt.textContent = "All Delivered Orders";
+      sel.appendChild(allOpt);
+
+      const stGroup = document.createElement("optgroup");
+      stGroup.label = "Top Customer States";
+      PAYLOAD.metadata.states.forEach((st) => {
+        const o = document.createElement("option");
+        o.value = `STATE:${st}`;
+        o.textContent = `State: ${st}`;
+        stGroup.appendChild(o);
+      });
+      sel.appendChild(stGroup);
+
+      const catGroup = document.createElement("optgroup");
+      catGroup.label = "Top Product Categories";
+      PAYLOAD.metadata.categories.forEach((cat) => {
+        const o = document.createElement("option");
+        o.value = `CAT:${cat}`;
+        o.textContent = `Category: ${cat.replace(/_/g, " ")}`;
+        catGroup.appendChild(o);
+      });
+      sel.appendChild(catGroup);
+
+      const raw = PAYLOAD.metadata.raw_stats;
+      document.getElementById("meta-subtitle").textContent =
+        `Olist E-Commerce Dataset (${PAYLOAD.metadata.date_min} to ${PAYLOAD.metadata.date_max}) · ${fmtInt(raw.total_raw_orders)} total orders · Built ${PAYLOAD.metadata.generated_at}`;
+    }
+
+    function renderKPIs(slice) {
+      const k = slice.kpis;
+      const sla = slice.delivery_sla.on_time_vs_delayed;
+      const cards = [
+        {
+          label: "Delivered Orders",
+          value: fmtInt(k.delivered_orders),
+          sub: `${fmtInt(k.unique_customers)} unique customers · AOV ${fmtBRL(k.avg_order_value)}`,
+          cls: "accent"
+        },
+        {
+          label: "Month-1 Drop-off",
+          value: `${k.weighted_m1_dropoff_pct.toFixed(1)}%`,
+          sub: `Weighted M1 retention: ${k.weighted_m1_retention_pct.toFixed(2)}%`,
+          cls: "bad"
+        },
+        {
+          label: "Overall Repeat Rate",
+          value: `${k.repeat_customer_rate_pct.toFixed(2)}%`,
+          sub: `${fmtInt(k.repeat_customers)} repeat buyers · Avg Review ${k.avg_review_score ?? "N/A"}/5`,
+          cls: ""
+        },
+        {
+          label: "SLA Delay Retention Drop",
+          value: `-${k.sla_relative_drop_pct.toFixed(1)}%`,
+          sub: `On-time ${sla.on_time.retention_rate_pct.toFixed(2)}% vs. Late ${sla.delayed.retention_rate_pct.toFixed(2)}%`,
+          cls: "warn"
+        },
+        {
+          label: "Delayed Order Revenue",
+          value: fmtBRL(k.delayed_revenue_at_risk),
+          sub: `${fmtInt(sla.delayed.customers)} delayed first-time buyers (Avg review ${sla.delayed.avg_review ?? "N/A"})`,
+          cls: "bad"
+        },
+        {
+          label: "Total Revenue (Delivered)",
+          value: fmtBRL(k.total_revenue),
+          sub: `At-Risk Repeaters: ${fmtBRL(k.at_risk_repeater_revenue)}`,
+          cls: "good"
+        }
+      ];
+
+      document.getElementById("kpi-grid").innerHTML = cards
+        .map(
+          (c) => `
+          <div class="kpi-card">
+            <div class="kpi-label">${c.label}</div>
+            <div class="kpi-value ${c.cls}">${c.value}</div>
+            <div class="kpi-sub">${c.sub}</div>
+          </div>`
+        )
+        .join("");
+    }
+
+    function renderCohortChart(slice) {
+      if (!hasECharts) return;
+      const cm = slice.cohort_matrix;
+      // Show recent 18 cohorts if large so labels stay crisp.
+      const rows = cm.rows.slice(-18);
+      const startOffset = cohortIncludeM0 ? 0 : 1;
+      const xLabels = [];
+      for (let i = startOffset; i <= cm.max_offset; i++) xLabels.push(`M+${i}`);
+      const yLabels = rows.map((r) => `${r.cohort} (${fmtInt(r.size)})`);
+
+      const data = [];
+      let maxPct = 0;
+      rows.forEach((row, yIdx) => {
+        row.cells.forEach((cell) => {
+          if (cell.offset < startOffset) return;
+          const xIdx = cell.offset - startOffset;
+          data.push([xIdx, yIdx, cell.pct, cell.customers, row.size]);
+          if (cell.pct > maxPct) maxPct = cell.pct;
+        });
+      });
+
+      const colorMax = cohortIncludeM0 ? 100 : Math.max(0.7, Math.min(10, Math.ceil(maxPct * 10) / 10));
+
+      charts.cohort.setOption({
+        tooltip: {
+          position: "top",
+          backgroundColor: "#0f172a",
+          borderColor: "#334155",
+          textStyle: { color: "#f8fafc", fontSize: 12 },
+          formatter: (p) => {
+            const [x, y, pct, cust, base] = p.value;
+            return `<b>${yLabels[y]}</b> · ${xLabels[x]}<br/>Retained: <b>${fmtInt(cust)}</b> / ${fmtInt(base)}<br/>Retention: <b>${pct.toFixed(2)}%</b>`;
+          }
+        },
+        grid: { top: 16, right: 24, bottom: 72, left: 130 },
+        xAxis: {
+          type: "category",
+          data: xLabels,
+          axisLabel: { color: "#94a3b8", fontSize: 11 },
+          splitArea: { show: false }
+        },
+        yAxis: {
+          type: "category",
+          data: yLabels,
+          inverse: true,
+          axisLabel: { color: "#cbd5e1", fontSize: 11 }
+        },
+        visualMap: {
+          min: 0,
+          max: colorMax,
+          dimension: 2,
+          calculable: false,
+          orient: "horizontal",
+          left: "center",
+          bottom: 2,
+          itemHeight: 140,
+          itemWidth: 12,
+          text: [`${colorMax}%`, "0%"],
+          textStyle: { color: "#94a3b8", fontSize: 11 },
+          inRange: {
+            color: ["#0f172a", "#1e3a5f", "#0369a1", "#0ea5e9", "#34d399"]
+          }
+        },
+        series: [
+          {
+            type: "heatmap",
+            data,
+            label: {
+              show: true,
+              fontSize: 10,
+              color: "#e2e8f0",
+              formatter: (p) => (p.value[2] > 0 ? `${p.value[2].toFixed(1)}%` : "0")
+            },
+            itemStyle: { borderColor: "#0b1120", borderWidth: 1.5 }
+          }
+        ]
+      }, true);
+    }
+
+    function renderRFMChart(slice) {
+      if (!hasECharts) return;
+      const palette = {
+        "Champions": "#10b981",
+        "Loyal Repeaters": "#38bdf8",
+        "At-Risk Repeaters": "#f59e0b",
+        "Recent One-Time": "#6366f1",
+        "Promising": "#3b82f6",
+        "Hibernating": "#64748b",
+        "Dormant / Lost": "#ef4444"
+      };
+
+      const data = slice.rfm_segments.map((s) => ({
+        name: s.segment,
+        value: rfmMetric === "revenue" ? s.revenue : s.customers,
+        segmentData: s,
+        itemStyle: { color: palette[s.segment] || "#475569", borderColor: "#0b1120", borderWidth: 2 }
+      }));
+
+      charts.rfm.setOption({
+        tooltip: {
+          backgroundColor: "#0f172a",
+          borderColor: "#334155",
+          textStyle: { color: "#f8fafc", fontSize: 12 },
+          formatter: (p) => {
+            const s = p.data.segmentData;
+            if (!s) return p.name;
+            return `<b>${s.segment}</b><br/>Customers: <b>${fmtInt(s.customers)}</b> (${s.customer_share_pct}%)<br/>Revenue: <b>${fmtBRL(s.revenue)}</b> (${s.revenue_share_pct}%)<br/>Avg Recency: ${s.avg_recency_days}d · Avg Orders: ${s.avg_orders}`;
+          }
+        },
+        series: [
+          {
+            type: "treemap",
+            roam: false,
+            nodeClick: false,
+            breadcrumb: { show: false },
+            label: {
+              show: true,
+              formatter: (p) => {
+                const s = p.data.segmentData;
+                const main = rfmMetric === "revenue" ? fmtBRL(s.revenue) : `${fmtInt(s.customers)} cust`;
+                return `${s.segment}\n${main} (${rfmMetric === "revenue" ? s.revenue_share_pct : s.customer_share_pct}%)`;
+              },
+              fontSize: 12,
+              lineHeight: 17
+            },
+            data
+          }
+        ]
+      }, true);
+    }
+
+    function renderSLAChart(slice) {
+      if (!hasECharts) return;
+      const buckets = slice.delivery_sla.buckets;
+      charts.sla.setOption({
+        tooltip: {
+          trigger: "axis",
+          backgroundColor: "#0f172a",
+          borderColor: "#334155",
+          textStyle: { color: "#f8fafc", fontSize: 12 }
+        },
+        legend: {
+          data: ["Retention Rate %", "Avg Review Score"],
+          textStyle: { color: "#cbd5e1", fontSize: 11 },
+          top: 0
+        },
+        grid: { top: 38, right: 54, bottom: 38, left: 54 },
+        xAxis: {
+          type: "category",
+          data: buckets.map((b) => b.bucket),
+          axisLabel: { color: "#94a3b8", fontSize: 11 }
+        },
+        yAxis: [
+          {
+            type: "value",
+            name: "Retention %",
+            nameTextStyle: { color: "#94a3b8", fontSize: 11 },
+            axisLabel: { color: "#94a3b8", formatter: "{value}%" },
+            splitLine: { lineStyle: { color: "#1e293b" } }
+          },
+          {
+            type: "value",
+            name: "Review (1–5)",
+            min: 1,
+            max: 5,
+            nameTextStyle: { color: "#94a3b8", fontSize: 11 },
+            axisLabel: { color: "#94a3b8" },
+            splitLine: { show: false }
+          }
+        ],
+        series: [
+          {
+            name: "Retention Rate %",
+            type: "bar",
+            color: "#34d399",
+            data: buckets.map((b) => b.retention_rate_pct),
+            itemStyle: {
+              color: (p) => (p.dataIndex === 0 ? "#34d399" : "#f87171"),
+              borderRadius: [6, 6, 0, 0]
+            }
+          },
+          {
+            name: "Avg Review Score",
+            type: "line",
+            yAxisIndex: 1,
+            smooth: true,
+            symbolSize: 8,
+            data: buckets.map((b) => b.avg_review),
+            lineStyle: { color: "#38bdf8", width: 3 },
+            itemStyle: { color: "#38bdf8" }
+          }
+        ]
+      }, true);
+    }
+
+    function renderTrendChart(slice) {
+      if (!hasECharts) return;
+      const trends = slice.monthly_trends;
+      charts.trend.setOption({
+        tooltip: {
+          trigger: "axis",
+          backgroundColor: "#0f172a",
+          borderColor: "#334155",
+          textStyle: { color: "#f8fafc", fontSize: 12 }
+        },
+        legend: {
+          data: ["Delivered Orders", "Delay Rate %"],
+          textStyle: { color: "#cbd5e1", fontSize: 11 },
+          top: 0
+        },
+        grid: { top: 38, right: 54, bottom: 38, left: 56 },
+        xAxis: {
+          type: "category",
+          data: trends.map((t) => t.month),
+          axisLabel: { color: "#94a3b8", fontSize: 10, rotate: 30 }
+        },
+        yAxis: [
+          {
+            type: "value",
+            name: "Orders",
+            nameTextStyle: { color: "#94a3b8", fontSize: 11 },
+            axisLabel: { color: "#94a3b8" },
+            splitLine: { lineStyle: { color: "#1e293b" } }
+          },
+          {
+            type: "value",
+            name: "Delay %",
+            nameTextStyle: { color: "#94a3b8", fontSize: 11 },
+            axisLabel: { color: "#94a3b8", formatter: "{value}%" },
+            splitLine: { show: false }
+          }
+        ],
+        series: [
+          {
+            name: "Delivered Orders",
+            type: "bar",
+            data: trends.map((t) => t.orders),
+            itemStyle: { color: "#6366f1", borderRadius: [4, 4, 0, 0] }
+          },
+          {
+            name: "Delay Rate %",
+            type: "line",
+            yAxisIndex: 1,
+            smooth: true,
+            data: trends.map((t) => t.delay_rate_pct),
+            lineStyle: { color: "#fbbf24", width: 2.5 },
+            itemStyle: { color: "#fbbf24" }
+          }
+        ]
+      }, true);
+    }
+
+    function renderTables(slice) {
+      const rfmRows = slice.rfm_segments
+        .map(
+          (s) => `
+          <tr>
+            <td><strong>${s.segment}</strong></td>
+            <td class="num">${fmtInt(s.customers)}</td>
+            <td class="num">${s.customer_share_pct}%</td>
+            <td class="num">${fmtBRL(s.revenue)}</td>
+            <td class="num">${s.avg_recency_days}d</td>
+            <td class="num">${s.avg_review ?? "—"}</td>
+          </tr>`
+        )
+        .join("");
+
+      document.getElementById("rfm-table").innerHTML = `
+        <thead>
+          <tr>
+            <th>Segment</th>
+            <th class="num">Customers</th>
+            <th class="num">Share</th>
+            <th class="num">Revenue</th>
+            <th class="num">Recency</th>
+            <th class="num">Review</th>
+          </tr>
+        </thead>
+        <tbody>${rfmRows}</tbody>`;
+
+      const stateRows = PAYLOAD.slices.ALL.delivery_sla.top_states
+        .map(
+          (st) => `
+          <tr>
+            <td><strong>${st.state}</strong></td>
+            <td class="num">${fmtInt(st.customers)}</td>
+            <td class="num">${st.delay_rate_pct}%</td>
+            <td class="num">${st.retention_rate_pct}%</td>
+            <td class="num">${fmtBRL(st.revenue)}</td>
+            <td class="num">${st.avg_review ?? "—"}</td>
+          </tr>`
+        )
+        .join("");
+
+      document.getElementById("state-table").innerHTML = `
+        <thead>
+          <tr>
+            <th>State</th>
+            <th class="num">Customers</th>
+            <th class="num">Delay %</th>
+            <th class="num">Retention %</th>
+            <th class="num">Revenue</th>
+            <th class="num">Review</th>
+          </tr>
+        </thead>
+        <tbody>${stateRows}</tbody>`;
+    }
+
+    function renderInsights(slice) {
+      const k = slice.kpis;
+      const sla = slice.delivery_sla.on_time_vs_delayed;
+      const label = currentSliceKey === "ALL"
+        ? "All Delivered Orders"
+        : currentSliceKey.replace("STATE:", "State: ").replace("CAT:", "Category: ").replace(/_/g, " ");
+
+      document.getElementById("insights-subtitle").textContent =
+        `Key takeaways & recommended actions for: ${label}`;
+
+      const topSeg = slice.rfm_segments[0];
+      const atRiskRep = slice.rfm_segments.find((s) => s.segment === "At-Risk Repeaters");
+      const recentOne = slice.rfm_segments.find((s) => s.segment === "Recent One-Time");
+      const worstState = [...PAYLOAD.slices.ALL.delivery_sla.top_states].sort(
+        (a, b) => b.delay_rate_pct - a.delay_rate_pct
+      )[0];
+
+      const items = [
+        `<li><span class="tag bad">Retention Cliff</span><strong>${k.weighted_m1_dropoff_pct.toFixed(2)}% Month-1 drop-off:</strong> Only <strong>${k.weighted_m1_retention_pct.toFixed(2)}%</strong> of customers reorder in M+1 (overall repeat rate: <strong>${k.repeat_customer_rate_pct.toFixed(2)}%</strong> across ${fmtInt(k.unique_customers)} buyers), pointing to a largely transactional marketplace model.</li>`,
+        `<li><span class="tag warn">Logistics Driver</span><strong>Late first deliveries cut repeat rate by ${k.sla_relative_drop_pct.toFixed(1)}%:</strong> On-time buyers retain at <strong>${sla.on_time.retention_rate_pct.toFixed(2)}%</strong> (avg review <strong>${sla.on_time.avg_review ?? "N/A"}</strong>) vs. <strong>${sla.delayed.retention_rate_pct.toFixed(2)}%</strong> for late deliveries (avg review <strong>${sla.delayed.avg_review ?? "N/A"}</strong>), putting <strong>${fmtBRL(k.delayed_revenue_at_risk)}</strong> of delayed-buyer spend at churn risk.</li>`
+      ];
+
+      if (recentOne) {
+        items.push(
+          `<li><span class="tag info">Lifecycle Window</span><strong>Priority conversion target — Recent One-Time (${fmtInt(recentOne.customers)} buyers, ${fmtBRL(recentOne.revenue)}):</strong> Trigger a 14–30 day post-delivery cross-sell or second-order incentive while brand recall is highest.</li>`
+        );
+      } else if (topSeg) {
+        items.push(
+          `<li><span class="tag info">Top Revenue Segment</span><strong>${topSeg.segment}</strong> drives <strong>${topSeg.revenue_share_pct}%</strong> of revenue (${fmtBRL(topSeg.revenue)}) across ${fmtInt(topSeg.customers)} customers.</li>`
+        );
+      }
+
+      if (atRiskRep && atRiskRep.customers > 0) {
+        items.push(
+          `<li><span class="tag good">Win-Back ROI</span><strong>Protect ${fmtInt(atRiskRep.customers)} At-Risk Repeaters (${fmtBRL(atRiskRep.revenue)}):</strong> Proven multi-order buyers averaging ${atRiskRep.avg_recency_days}d since last purchase — highest-leverage target for automated CRM reactivation.</li>`
+        );
+      }
+
+      if (worstState && currentSliceKey === "ALL") {
+        items.push(
+          `<li><span class="tag warn">Regional SLA</span><strong>${worstState.state} leads top-10 states in delay rate (${worstState.delay_rate_pct}%):</strong> Lower average review (${worstState.avg_review}/5 across ${fmtInt(worstState.customers)} customers) highlights carrier/warehouse buffer adjustments as a direct retention lever.</li>`
+        );
+      }
+
+      document.getElementById("insights-list").innerHTML = items.join("");
+    }
+
+    function renderAll() {
+      const slice = PAYLOAD.slices[currentSliceKey] || PAYLOAD.slices.ALL;
+      renderKPIs(slice);
+      renderCohortChart(slice);
+      renderRFMChart(slice);
+      renderSLAChart(slice);
+      renderTrendChart(slice);
+      renderTables(slice);
+      renderInsights(slice);
+    }
+
+    function buildSummaryPacket() {
+      const slice = PAYLOAD.slices[currentSliceKey] || PAYLOAD.slices.ALL;
+      return JSON.stringify({
+        slice: currentSliceKey,
+        kpis: slice.kpis,
+        rfm_segments: slice.rfm_segments,
+        delivery_sla: slice.delivery_sla,
+        recent_cohort_m1: slice.cohort_matrix.rows.slice(-8).map((r) => ({
+          cohort: r.cohort,
+          size: r.size,
+          m1_pct: r.cells[1] ? r.cells[1].pct : null
+        }))
+      }, null, 2);
+    }
+
+    // Event bindings
+    document.getElementById("slice-select").addEventListener("change", (e) => {
+      currentSliceKey = e.target.value;
+      renderAll();
+    });
+    document.getElementById("reset-slice-btn").addEventListener("click", () => {
+      currentSliceKey = "ALL";
+      document.getElementById("slice-select").value = "ALL";
+      renderAll();
+    });
+    document.getElementById("copy-summary-btn").addEventListener("click", async () => {
+      const btn = document.getElementById("copy-summary-btn");
+      try {
+        await navigator.clipboard.writeText(buildSummaryPacket());
+        btn.textContent = "Copied!";
+      } catch {
+        btn.textContent = "Copy failed";
+      }
+      setTimeout(() => { btn.textContent = "Copy AI Summary"; }, 1800);
+    });
+
+    document.getElementById("mode-m1").addEventListener("click", () => {
+      cohortIncludeM0 = false;
+      document.getElementById("mode-m1").classList.add("active");
+      document.getElementById("mode-m0").classList.remove("active");
+      renderCohortChart(PAYLOAD.slices[currentSliceKey] || PAYLOAD.slices.ALL);
+    });
+    document.getElementById("mode-m0").addEventListener("click", () => {
+      cohortIncludeM0 = true;
+      document.getElementById("mode-m0").classList.add("active");
+      document.getElementById("mode-m1").classList.remove("active");
+      renderCohortChart(PAYLOAD.slices[currentSliceKey] || PAYLOAD.slices.ALL);
+    });
+
+    document.getElementById("rfm-rev").addEventListener("click", () => {
+      rfmMetric = "revenue";
+      document.getElementById("rfm-rev").classList.add("active");
+      document.getElementById("rfm-cust").classList.remove("active");
+      renderRFMChart(PAYLOAD.slices[currentSliceKey] || PAYLOAD.slices.ALL);
+    });
+    document.getElementById("rfm-cust").addEventListener("click", () => {
+      rfmMetric = "customers";
+      document.getElementById("rfm-cust").classList.add("active");
+      document.getElementById("rfm-rev").classList.remove("active");
+      renderRFMChart(PAYLOAD.slices[currentSliceKey] || PAYLOAD.slices.ALL);
+    });
+
+    populateSliceDropdown();
+    renderAll();
+  </script>
+</body>
+</html>
